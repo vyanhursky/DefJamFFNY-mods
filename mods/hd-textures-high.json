@@ -1,0 +1,44 @@
+{
+  "id": "hd-textures-high",
+  "name": "Story Customization HD Textures - High",
+  "description": "Story Customization HD Textures: 4,961 reviewed clothes, tattoos, jewelry and hair textures. High is 3x PNG. Recommended edition. Requires recomp 1.2.4 or newer; enable one edition.",
+  "authors": [
+    "Vlad Yanhursky / vyanhursky"
+  ],
+  "licence": "CC BY-NC 4.0 for original legally protectable contributions by Vlad Yanhursky / vyanhursky; original game artwork and third-party rights excluded.",
+  "homepage": "https://vyanhursky.github.io/DefJamFFNY-recomp/hd-textures/",
+  "revoked_versions": [],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "min_recomp": "1.2.4",
+      "capabilities": [
+        "textures-v1",
+        "story-caf-v1",
+        "thunderstore-zip-v1"
+      ],
+      "reviewed": "2026-11-28",
+      "depends": [],
+      "conflicts": [
+        "hd-textures-medium",
+        "hd-textures-ultra"
+      ],
+      "load_after": [
+        "faithful-hd"
+      ],
+      "archive": {
+        "root": "hd-textures-high-v1-0-0",
+        "size": 2305163000,
+        "sha256": "d339c58504a7c9d8c6937395b94f220334b53bd8591e7749b2711c2757450bd8",
+        "file_count": 4969,
+        "unpacked_size": 2305929668,
+        "urls": [
+          "https://thunderstore.io/package/download/DefJamRecompiled/Story_Customization_HD_Textures_High/1.0.0/",
+          "https://pub-9167b11f83f24f2a9e21af7f0e225057.r2.dev/hd-textures-high/1.0.0/d339c58504a7c9d8c6937395b94f220334b53bd8591e7749b2711c2757450bd8/DefJamRecompiled-Story_Customization_HD_Textures_High-1.0.0.zip"
+        ]
+      }
+    }
+  ],
+  "class": "linked"
+}
