@@ -1,7 +1,7 @@
 {
   "id": "hd-textures-medium",
   "name": "Story Customization HD Textures - Medium",
-  "description": "Story Customization HD Textures: 4,961 reviewed clothes, tattoos, jewelry and hair textures. Medium is 2x PNG. Requires recomp 1.2.4 or newer; enable one edition.",
+  "description": "Story Customization HD Textures: 4,961 character textures at 2x plus 4,620 restored 2x UI icons. Requires recomp 1.2.4 or newer; enable one edition.",
   "authors": [
     "Vlad Yanhursky / vyanhursky"
   ],
@@ -36,6 +36,36 @@
         "urls": [
           "https://thunderstore.io/package/download/DefJamRecompiled/Story_Customization_HD_Textures_Medium/1.0.0/",
           "https://pub-9167b11f83f24f2a9e21af7f0e225057.r2.dev/hd-textures-medium/1.0.0/9cf55d98d976c4497308c56d79eec75d0707bfa6392534ec805bc15f52e84fec/DefJamRecompiled-Story_Customization_HD_Textures_Medium-1.0.0.zip"
+        ]
+      }
+    },
+    {
+      "version": "1.1.0",
+      "channel": "stable",
+      "min_recomp": "1.2.4",
+      "capabilities": [
+        "textures-v1",
+        "story-caf-v1",
+        "thunderstore-zip-v1"
+      ],
+      "reviewed": "2026-11-30",
+      "depends": [],
+      "conflicts": [
+        "hd-textures-high",
+        "hd-textures-ultra"
+      ],
+      "load_after": [
+        "faithful-hd"
+      ],
+      "archive": {
+        "root": "hd-textures-medium-v1-1-0",
+        "size": 1177810436,
+        "sha256": "38e0a5761bb944038af167a90324ce7c9cfa222b6d7fe3eab7e39ee8f35d402f",
+        "file_count": 9589,
+        "unpacked_size": 1179517078,
+        "urls": [
+          "https://thunderstore.io/package/download/DefJamRecompiled/Story_Customization_HD_Textures_Medium/1.1.0/",
+          "https://pub-9167b11f83f24f2a9e21af7f0e225057.r2.dev/hd-textures-medium/1.1.0/38e0a5761bb944038af167a90324ce7c9cfa222b6d7fe3eab7e39ee8f35d402f/DefJamRecompiled-Story_Customization_HD_Textures_Medium-1.1.0.zip"
         ]
       }
     }
