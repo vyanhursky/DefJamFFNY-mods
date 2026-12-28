@@ -1,0 +1,37 @@
+{
+  "id": "e3-hero",
+  "name": "HERO Fighter Restoration Mod",
+  "description": "Restores HERO as a standalone Battle fighter with his original model, moveset, and voice, 4x HD textures, and custom menu art. One outfit. Requires a Recompiled build with HERO support.",
+  "authors": [
+    "vyanhursky"
+  ],
+  "class": "linked",
+  "licence": "Fighter restoration and AI-assisted artwork by Vlad Yanhursky / vyanhursky. Original game content and other third-party rights remain with their respective owners.",
+  "homepage": "https://thunderstore.io/c/def-jam-fight-for-ny-recompiled/p/DefJamRecompiled/HERO_Fighter_Restoration_Mod/",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "min_recomp": "1.4.0",
+      "capabilities": [
+        "fighters-v1",
+        "thunderstore-zip-v1"
+      ],
+      "reviewed": "2026-12-27",
+      "depends": [],
+      "conflicts": [],
+      "load_after": [],
+      "archive": {
+        "urls": [
+          "https://thunderstore.io/package/download/DefJamRecompiled/HERO_Fighter_Restoration_Mod/1.0.0/"
+        ],
+        "size": 9927910,
+        "unpacked_size": 9840583,
+        "file_count": 32,
+        "sha256": "99b3bf264ac64180fb61cf2985dda6ed7c627f2eba3df386642ea6c500b38de7",
+        "root": "e3-hero"
+      }
+    }
+  ],
+  "revoked_versions": []
+}
