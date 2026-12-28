@@ -16,7 +16,7 @@ release whose mod helper supports it. Older launchers keep using earlier version
    ```sh
    python tools/thunderstore.py pack --mod menu-ui-hd-wide --version 1.7.1 \
        --source menu-ui-hd-wide-v1.7.0.zip --icon icon-source.png \
-       --changelog CHANGELOG.md --mirror https://<r2-origin>/menu-ui-hd-wide/1.7.1/<sha256>/menu-ui-hd-wide-v1.7.1.zip \
+       --changelog CHANGELOG.md \
        --append
    ```
 
@@ -44,11 +44,9 @@ release whose mod helper supports it. Older launchers keep using earlier version
    compare its SHA-256 with the one `pack` printed. If it differs, do not publish:
    the catalogue would refuse every install.
 
-5. **Mirror.** Upload the same ZIP to the `--mirror` URL. The launcher tries the URLs
-   in order, so the mirror covers a Thunderstore outage or removal.
-
-6. **Open the catalogue PR** with the appended version, then publish through the
-   protected workflow as usual. It downloads every URL and verifies each one.
+5. **Open the catalogue PR** with the appended version, then publish through the
+   protected workflow. It verifies each new Thunderstore download and carries
+   forward unchanged versions from verified signed history.
 
 Thunderstore versions cannot be edited after upload, except the README and
 CHANGELOG. To withdraw a version, add it to `revoked_versions` here and deprecate

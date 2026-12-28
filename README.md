@@ -55,9 +55,7 @@ subtitles. Credits and CC BY-NC-SA 4.0 attribution travel with the download. See
 [the release notes](docs/pt-br-sanvg-1.0.0.md).
 
 This repository holds reviewed JSON metadata, validation tools, and the
-signed GitHub Pages index. Derived artwork downloads belong on an external host
-(Cloudflare R2, moving to the [Thunderstore community](https://thunderstore.io/c/def-jam-fight-for-ny-recompiled/)
-with R2 as a mirror; see [docs/thunderstore.md](docs/thunderstore.md)), never in this repository. Faithful HD is generated
+signed GitHub Pages index. New mod downloads are hosted on the [Thunderstore community](https://thunderstore.io/c/def-jam-fight-for-ny-recompiled/). See [docs/thunderstore.md](docs/thunderstore.md) for the upload workflow. Faithful HD is generated
 locally from the player's own dump. The HD/Widescreen Menus pack is a separate mod.
 
 ## Development
@@ -91,6 +89,10 @@ The signing public key is pinned in `catalogue-keys.json`; its private counterpa
 is held in the protected environment, never in source. The owner must approve the
 publishing job. The live signed catalogue is published through GitHub Pages.
 Do not publish the unsigned preview as a release.
+
+The verification job downloads and scans the Thunderstore ZIP for every new version.
+Unchanged releases carry forward from the verified signed index, and their
+version records must match signed history exactly.
 
 Catalogue/tool source is MIT. Mod artwork has its own credits and permissions;
 this repository's licence does not grant rights to game artwork.

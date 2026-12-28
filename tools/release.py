@@ -10,6 +10,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -64,6 +65,33 @@ def previous_index(keys, bootstrap=False):
     return previous
 
 
+def new_archive_rows(rows, previous):
+    """Select releases absent from verified history, after immutability checks."""
+    published = {(mod['id'], version['version'])
+                 for mod in previous['mods'] for version in mod['versions']}
+    pending = []
+    for mod in rows:
+        versions = [version for version in mod['versions']
+                    if (mod['id'], version['version']) not in published
+                    and version['version'] not in mod['revoked_versions']]
+        if versions:
+            pending.append({**mod, 'versions': versions})
+    return pending
+
+
+def require_thunderstore_downloads(rows):
+    """Require the standard Thunderstore download route for all new archives."""
+    for mod in rows:
+        for version in mod['versions']:
+            for url in version['archive']['urls']:
+                target = urlsplit(url)
+                expected_path = r'/package/download/[A-Za-z0-9_]+/[A-Za-z0-9_]+/'
+                catalogue.require(target.scheme == 'https' and target.netloc == 'thunderstore.io'
+                                  and not target.query and not target.fragment
+                                  and re.fullmatch(expected_path + re.escape(version['version']) + '/', target.path),
+                                  f"{mod['id']} {version['version']} requires a Thunderstore download URL: {url}")
+
+
 def verify_downloads(rows, scan=True):
     with tempfile.TemporaryDirectory(prefix='defjam-catalogue-check-') as scratch:
         root=Path(scratch)
@@ -73,7 +101,8 @@ def verify_downloads(rows, scan=True):
                 descriptor=version['archive']
                 catalogue.require(descriptor['size']<=8*1024**3,'Archive too large')
                 # Every mirror must contain exactly the reviewed bytes, including Content-Length.
-                for mirror,url in enumerate(descriptor['urls']):
+                for url in descriptor['urls']:
+                    print(f"Verifying {mod['id']} {version['version']}: {url}", flush=True)
                     destination=root/'package.zip'
                     catalogue.https(url)
                     with urllib.request.build_opener(Redirects()).open(urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'DefJamModCatalogue/1'}),timeout=30) as response,destination.open('wb') as output:
@@ -109,7 +138,9 @@ def main():
     if args.command=='prepare':
         # This job has no signing/upload credentials. Untrusted image parsers and
         # malware scanners never share a process/environment with the private key.
-        verify_downloads(rows)
+        pending = new_archive_rows(rows, previous)
+        require_thunderstore_downloads(pending)
+        verify_downloads(pending)
         raw=catalogue.build(rows,previous['revision']+1,now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                             (now+dt.timedelta(days=30)).strftime('%Y-%m-%dT%H:%M:%SZ'))
         args.out.mkdir(parents=True,exist_ok=False)

@@ -92,10 +92,37 @@ class BootstrapTests(unittest.TestCase):
             (root/'catalogue-keys.json').write_text('{"keys":["'+'a'*64+'"]}')
             # Metadata is already covered by contract tests; verify the release
             # path scans first-publication rows rather than skipping validation.
-            rows=[{'id':'fixture'}]
+            rows=[{'id':'fixture','versions':[{'version':'1.0.0', 'archive':{'urls':[
+                'https://thunderstore.io/package/download/Test/Fixture/1.0.0/']}}],'revoked_versions':[]}]
             with patch.object(release,'ROOT',root),patch.object(release.catalogue,'load_mods',return_value=rows),patch.object(release.catalogue,'validate_history'),patch.object(release.catalogue,'build',return_value=b'{}'),patch.object(release,'previous_index',return_value={'revision':0,'mods':[]}),patch.object(release,'verify_downloads') as verify,patch('sys.argv',['release','prepare','--bootstrap','--out',str(root/'out')]):
                 release.main()
                 verify.assert_called_once_with(rows)
             with patch.object(release,'ROOT',root),patch.object(release.catalogue,'load_mods',return_value=rows),patch.object(release,'previous_index',return_value={'revision':1,'mods':[]}),patch('sys.argv',['release','prepare','--bootstrap','--out',str(root/'other')]):
                 with self.assertRaisesRegex(ValueError,'no signed catalogue'):
                     release.main()
+
+
+class NewArchiveTests(unittest.TestCase):
+    def test_new_versions_are_scanned_and_published_versions_carry_forward(self):
+        old_version = {'version': '1.0.0'}
+        new_version = {'version': '1.0.1'}
+        revoked = {'version': '1.0.2'}
+        existing = {'id': 'existing', 'versions': [old_version], 'revoked_versions': []}
+        changed = {**existing, 'versions': [old_version, new_version, revoked],
+                   'revoked_versions': ['1.0.2']}
+        untouched = {**existing, 'id': 'untouched'}
+        added = {**existing, 'id': 'added'}
+        previous = {'mods': [existing, untouched]}
+        self.assertEqual(release.new_archive_rows([changed, untouched, added], previous),
+                         [{**changed, 'versions': [new_version]}, added])
+
+
+    def test_new_archives_require_a_thunderstore_download_for_the_exact_version(self):
+        url = 'https://thunderstore.io/package/download/Test/Fixture/1.0.0/'
+        version = {'version': '1.0.0', 'archive': {'urls': [url]}}
+        rows = [{'id': 'fixture', 'versions': [version]}]
+        release.require_thunderstore_downloads(rows)
+        for invalid in ('https://test.r2.dev/fixture.zip', url.replace('1.0.0', '2.0.0')):
+            version['archive']['urls'] = [url, invalid]
+            with self.assertRaisesRegex(ValueError, 'requires a Thunderstore download URL'):
+                release.require_thunderstore_downloads(rows)
