@@ -8,8 +8,8 @@ runtime, trust keys or installed save data.
 ## Source-bound validation
 
 `tools/fighter_check.py` invokes `fighter_packages.receipt()` from the published
-Def Jam Recompiled **v1.2.1** source at
-`2496bd3429a854a842701070cbeb5a54c5e3f445`. The source is game-free and needs no
+Def Jam Recompiled **v1.4.0-beta.1** source at
+`7498d6834569b9e39a20cd270bdeac15c0a5732d`. The source is game-free and needs no
 dump, submodule build, lifted code or game executable for inventory checks.
 Verification CI checks out that immutable commit into `.fighter-validator/`.
 For local development, clone the tag there as shown in README, or set
@@ -32,6 +32,13 @@ The existing key-free verification job runs these checks and malware scanning.
 The protected signing job has no fighter-source checkout, does not call the
 bridge, and signs only metadata matching reviewed main and verified history.
 The private signing key is not made available to package parsing or source imports.
+
+## HERO 1.0.0
+
+HERO uses the published Thunderstore ZIP with the original fighter identity
+`e3-hero`. The v1.4.0-beta.1 source pin validates the Battle stats and bundled HD
+texture descriptors. The catalogue minimum is game **1.4.0**. The download is
+hosted on Thunderstore.
 
 ## 2PAC 1.6.36
 

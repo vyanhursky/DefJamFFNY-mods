@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIME_COMMIT = '2496bd3429a854a842701070cbeb5a54c5e3f445'  # v1.2.1
+RUNTIME_COMMIT = '7498d6834569b9e39a20cd270bdeac15c0a5732d'  # v1.4.0-beta.1
 SOURCE_ENV = 'DEFJAM_FIGHTER_VALIDATOR_SOURCE'
 
 PROGRAM = '''
@@ -25,7 +25,7 @@ print(json.dumps(receipt(sys.argv[2]), allow_nan=False))
 def runtime_source():
     source = Path(os.environ.get(SOURCE_ENV, ROOT / '.fighter-validator')).resolve()
     if not (source / 'setup/fighter_packages.py').is_file():
-        raise ValueError('Fighter verification needs the pinned v1.2.1 source checkout; see docs/fighter-catalogue.md')
+        raise ValueError('Fighter verification needs the pinned v1.4.0-beta.1 source checkout; see docs/fighter-catalogue.md')
     # This path is configured by the verifier/owner, never supplied by the ZIP.
     # Reject a different checkout or modified compiler/configuration before imports.
     head = subprocess.run(['git', '-C', str(source), 'rev-parse', 'HEAD'],
