@@ -34,7 +34,7 @@ jobs:
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam
       - run: .release-python/bin/python -m unittest discover -s tests -v
-      - name: Verify metadata, all downloads and archive contents without signing credentials
+      - name: Verify metadata and new archives without signing credentials
         env:
           BOOTSTRAP: ${{ inputs.bootstrap }}
         run: |
