@@ -8,8 +8,8 @@ runtime, trust keys or installed save data.
 ## Source-bound validation
 
 `tools/fighter_check.py` invokes `fighter_packages.receipt()` from the published
-Def Jam Recompiled **v1.4.0-beta.1** source at
-`7498d6834569b9e39a20cd270bdeac15c0a5732d`. The source is game-free and needs no
+Def Jam Recompiled **v1.4.1-beta.1** source at
+`38604b833a8a0db1afefc60a026ff2ee4fafdba6`. The source is game-free and needs no
 dump, submodule build, lifted code or game executable for inventory checks.
 Verification CI checks out that immutable commit into `.fighter-validator/`.
 For local development, clone the tag there as shown in README, or set
@@ -36,7 +36,7 @@ The private signing key is not made available to package parsing or source impor
 ## HERO 1.0.0
 
 HERO uses the published Thunderstore ZIP with the original fighter identity
-`e3-hero`. The v1.4.0-beta.1 source pin validates the Battle stats and bundled HD
+`e3-hero`. The pinned validator accepts the Battle stats and bundled HD
 texture descriptors. The catalogue minimum is game **1.4.0**. The download is
 hosted on Thunderstore.
 
@@ -60,6 +60,19 @@ Terrordome through entrance, combat, victory and results. Catalogue ZIP/hash/
 inventory validation is not a new game run, a Steam Deck qualification, or
 exhaustive acceptance of all outfits, venues, variants, skip/rematch and modes.
 The reported Deck startup delay remains under game issue #292 investigation.
+
+## Biggie 1.0.0
+
+[Biggie - Custom Fighter](https://thunderstore.io/c/def-jam-fight-for-ny-recompiled/p/DefJamRecompiled/Biggie_Custom_Fighter/)
+adds a fan-made fighter with custom artwork, a Coogi outfit, 30 voice lines,
+lip-synced entrance and victory animations, and Solo’s No Way Out as his
+Blazin’ finisher. Credits go to TÏZZLËMØD3 and vyanhursky.
+
+The catalogue entry requires game **1.4.1** and installs the 64-file
+`biggie-coogi/` payload from the approved Thunderstore ZIP. The v1.4.1-beta.1
+validator supports this pack’s authored cinematics and retail finisher slots.
+The approved fighter was playtested on macOS, and the packaged fighter was
+installed and compiled on the published v1.4.1 Beta 1 build.
 
 ## Publication
 

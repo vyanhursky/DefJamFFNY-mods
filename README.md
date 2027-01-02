@@ -65,7 +65,7 @@ and its tests additionally use pinned `cryptography==50.0.2`, `cffi==2.0.0`,
 `pycparser==2.23` and `Pillow==12.3.0`, as recorded in the workflows.
 
 ```sh
-git clone --depth 1 --branch v1.4.0-beta.1 https://github.com/vyanhursky/DefJamFFNY-recomp.git .fighter-validator
+git clone --depth 1 --branch v1.4.1-beta.1 https://github.com/vyanhursky/DefJamFFNY-recomp.git .fighter-validator
 python -m unittest discover -s tests -v
 python tools/catalogue.py validate
 python tools/catalogue.py build --revision 1 --issued 2026-10-21T00:00:00Z --expires 2026-11-20T00:00:00Z --out /tmp/mod-index.json
