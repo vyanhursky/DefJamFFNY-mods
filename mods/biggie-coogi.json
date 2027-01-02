@@ -1,0 +1,38 @@
+{
+  "id": "biggie-coogi",
+  "name": "Biggie - Custom Fighter",
+  "description": "Custom fighter based on Notorious B.I.G. (Biggie), with custom model, 30 voice lines, custom animations, and menu artwork. Requires Def Jam Recompiled 1.4.1 or later.",
+  "authors": [
+    "TÏZZLËMØD3",
+    "vyanhursky"
+  ],
+  "class": "linked",
+  "licence": "Original and supplied artwork remains outside the source-code license. Third-party material belongs to its respective rights holders.",
+  "homepage": "https://thunderstore.io/c/def-jam-fight-for-ny-recompiled/p/DefJamRecompiled/Biggie_Custom_Fighter/",
+  "revoked_versions": [],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "min_recomp": "1.4.1",
+      "capabilities": [
+        "fighters-v1",
+        "thunderstore-zip-v1"
+      ],
+      "reviewed": "2027-01-02",
+      "depends": [],
+      "conflicts": [],
+      "load_after": [],
+      "archive": {
+        "urls": [
+          "https://thunderstore.io/package/download/DefJamRecompiled/Biggie_Custom_Fighter/1.0.0/"
+        ],
+        "size": 18230965,
+        "unpacked_size": 19443463,
+        "file_count": 64,
+        "sha256": "29181106e180cc8080076d9b72d5f3b87158ccb53acd7263b459698ff576c61e",
+        "root": "biggie-coogi"
+      }
+    }
+  ]
+}

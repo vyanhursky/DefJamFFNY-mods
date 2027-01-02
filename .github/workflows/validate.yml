@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: vyanhursky/DefJamFFNY-recomp
-          ref: 7498d6834569b9e39a20cd270bdeac15c0a5732d
+          ref: 38604b833a8a0db1afefc60a026ff2ee4fafdba6
           path: .fighter-validator
           persist-credentials: false
       - run: |
